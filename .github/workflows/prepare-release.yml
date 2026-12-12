@@ -1,6 +1,6 @@
 name: Prepare release draft
 
-on: 
+on:
   workflow_dispatch:
 
 permissions:
@@ -17,13 +17,16 @@ jobs:
               ...context.repo,
               tag_name: 'v1.0.0',
               target_commitish: context.sha,
-              name: 'v1.0.0 -Pickup Guide',
+              name: 'v1.0.0 - Pickup Guide',
               draft: true,
               body: [
+                '## Changes',
+                '- Added Saturday pickup instructions.',
+                '',
                 '## Before publishing',
-                '- [ ]Open the README and check the pickup hours.',
+                '- [ ] Open the README and check the pickup hours.',
                 '- [ ] Confirm the release version is v1.0.0.'
               ].join('\n')
-              });
+            });
 
-              core.info(`Created draft release ${release.id} for ${release.tag_name}`);
+            core.info(`Created draft release ${release.id} for ${release.tag_name}`);
