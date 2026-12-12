@@ -1,0 +1,29 @@
+name: Prepare release draft
+
+on: 
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { data: release } = await github.rest.repos.createRelease({
+              ...context.repo,
+              tag_name: 'v1.0.0',
+              target_commitish: context.sha,
+              name: 'v1.0.0 -Pickup Guide',
+              draft: true,
+              body: [
+                '## Before publishing',
+                '- [ ]Open the README and check the pickup hours.',
+                '- [ ] Confirm the release version is v1.0.0.'
+              ].join('\n')
+              });
+
+              core.info(`Created draft release ${release.id} for ${release.tag_name}`);
